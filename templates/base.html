@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>File Encryption &amp; Decryption</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+{% if session.user %}
+<nav>
+<a href="{{ url_for('encrypt') }}">Encrypt</a>
+<a href="{{ url_for('decrypt') }}">Decrypt</a>
+<form method="post" action="{{ url_for('logout') }}">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<button type="submit">Sign out</button>
+</form>
+</nav>
+{% endif %}
+{% block content %}{% endblock %}
+</body>
+</html>

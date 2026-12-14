@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+<h2>Sign in</h2>
+<p class="notice">You are accessing a Company X information system provided for authorised use only. Activity on this system is monitored and recorded. Unauthorised use may result in disciplinary or legal action. By signing in you consent to these terms.</p>
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+<form method="post" action="{{ url_for('login') }}">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Username<input type="text" name="username" autocomplete="username" required></label>
+<label>Password<input type="password" name="password" autocomplete="current-password" required></label>
+<label><input type="checkbox" name="acknowledge" value="yes"> I have read and accept the notice above</label>
+<button class="btn" type="submit">Sign in</button>
+</form>
+</div>
+{% endblock %}

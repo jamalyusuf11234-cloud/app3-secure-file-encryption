@@ -1,0 +1,68 @@
+services:
+  flask:
+    build:
+      context: .
+      dockerfile: flask_dockerfile
+    volumes:
+      - ./logs:/app/logs
+      - encrypted_files:/app/data
+    expose:
+      - "5000"
+    secrets:
+      - encryption_key
+      - flask_secret_key
+      - users
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 256m
+    pids_limit: 100
+    restart: unless-stopped
+    networks:
+      - backend
+  nginx:
+    build:
+      context: .
+      dockerfile: nginx_dockerfile
+    ports:
+      - "80:8080"
+      - "443:8443"
+    secrets:
+      - tls_cert
+      - tls_key
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 128m
+    pids_limit: 100
+    restart: unless-stopped
+    depends_on:
+      - flask
+    networks:
+      - frontend
+      - backend
+secrets:
+  encryption_key:
+    file: ./secrets/encryption_key
+  flask_secret_key:
+    file: ./secrets/flask_secret_key
+  users:
+    file: ./secrets/users
+  tls_cert:
+    file: ./certs/tls.crt
+  tls_key:
+    file: ./certs/tls.key
+volumes:
+  encrypted_files:
+networks:
+  frontend: {}
+  backend:
+    internal: true

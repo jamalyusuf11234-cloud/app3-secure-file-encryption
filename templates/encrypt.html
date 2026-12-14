@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+<form method="post" action="{{ url_for('encrypt') }}" enctype="multipart/form-data">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Choose a file to encrypt<input type="file" name="file"></label>
+<button class="btn" type="submit">Upload and Encrypt</button>
+</form>
+</div>
+{% if stored_name %}<div class="card"><b>{{ stored_name }}</b> was encrypted and stored.</div>{% endif %}
+{% if error %}<div class="card error">{{ error }}</div>{% endif %}
+{% endblock %}

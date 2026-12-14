@@ -1,0 +1,7 @@
+secrets/
+certs/
+logs/
+*.before_*
+*.bak
+.git
+__pycache__/

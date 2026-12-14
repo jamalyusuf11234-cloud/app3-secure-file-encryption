@@ -1,0 +1,8 @@
+secrets/
+certs/
+logs/
+*.before_*
+*.bak
+__pycache__/
+*.pyc
+Scenario_Document.docx

@@ -1,0 +1,10 @@
+body{font-family:Arial,sans-serif;background:#f5f6f8;margin:0;color:#222}
+nav{display:flex;gap:16px;padding:14px 24px;font-size:14px;max-width:560px}
+nav a,nav button{color:#0b62a4;text-decoration:none;background:none;border:none;font:inherit;cursor:pointer;padding:0}
+nav form{margin-left:auto}
+.card{background:#fff;border:1px solid #dde1e6;border-radius:8px;padding:20px;margin:16px 24px;max-width:520px}
+label{display:block;font-size:14px;margin-bottom:8px}
+input[type=file],select,input[type=text],input[type=password]{width:100%;padding:8px;border:1px solid #ccd;border-radius:6px;box-sizing:border-box;margin:6px 0 12px}
+.btn{background:#0b62a4;color:#fff;border:none;border-radius:4px;padding:9px 14px;font-weight:bold;cursor:pointer}
+.error{color:#b00020}
+.notice{font-size:13px;background:#fff8e1;border:1px solid #f0d58c;padding:10px;border-radius:6px}
